@@ -968,7 +968,12 @@ middleware = [
 app = Starlette(debug=False, routes=routes, middleware=middleware)
 
 if __name__ == "__main__":
-    host = os.getenv("HOST", "127.0.0.1")
-    port = int(os.getenv("PORT", "8000"))
-    print(f"StudySphere API starting on http://{host}:{port}")
-    uvicorn.run(app, host=host, port=port, log_level="info")
+    import os
+    import uvicorn
+
+    port = int(os.environ.get("PORT", 10000))
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=port,
+    )
